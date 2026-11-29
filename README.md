@@ -10,7 +10,7 @@ The project uses JWT (JSON Web Tokens) for authentication, bcrypt for password h
 
 - **User Registration:** Users can create accounts using their username, email, and password.
 - **Secure Login:** Users can log in using their registered credentials.
-- **Password Hashing:** Passwords are encrypted using bcrypt before being stored in MongoDB.
+- **Password Hashing:** Passwords are hashed using bcrypt before being stored in MongoDB.
 - **JWT Authentication:** JSON Web Tokens are used to authenticate users.
 - **Protected Routes:** Only authenticated users can access protected APIs.
 - **Secure Notes API:** Users can create, view, update, and delete their own notes.
@@ -63,7 +63,6 @@ SecureConnect/
 ├── server.js
 ├── package.json
 ├── package-lock.json
-├── .env
 └── .gitignore
 ```
 
@@ -87,19 +86,11 @@ cd SecureConnect
 npm install
 ```
 
-### 4. Configure environment variables
+### 4. Configure environment variables locally
 
-Create a `.env` file in the root directory.
+Create your own `.env` file in the project root and configure your local MongoDB connection, JWT secret, and port.
 
-```env
-PORT=5000
-DB_MODE=local
-LOCAL_DB_URL=mongodb://127.0.0.1:27017/secure_connect
-ATLAS_DB_URL=YOUR_MONGODB_ATLAS_URL
-JWT_SECRET=YOUR_SECRET_KEY
-```
-
-Use your own MongoDB connection string and a strong JWT secret. Never upload your `.env` file to GitHub.
+Keep this file private and do not upload it to GitHub.
 
 ### 5. Start the server
 
@@ -110,14 +101,7 @@ node server.js
 The server runs at:
 
 ```text
-http://localhost:5000
-```
-
-Expected terminal output:
-
-```text
-Server running on port 5000
-MongoDB Connected Successfully!
+http://localhost:3000
 ```
 
 ## API Endpoints
@@ -145,7 +129,7 @@ MongoDB Connected Successfully!
 | PUT | `/api/notes/:id` | Update a note |
 | DELETE | `/api/notes/:id` | Delete a note |
 
-**Authentication:** Protected routes require a valid JWT in the Authorization header:
+**Authentication:** Protected routes require a valid JWT in the Authorization header.
 
 ```text
 Authorization: Bearer YOUR_JWT_TOKEN
@@ -184,7 +168,7 @@ New user registered: TestUser
 - Protected routes use authentication middleware.
 - Admin routes use role-based authorization.
 - Users can access and modify only their own notes.
-- Environment variables are used to protect configuration details.
+- Sensitive configuration is kept in local environment variables.
 
 ## Screenshots
 
@@ -207,9 +191,7 @@ The real-time chat can be tested by running multiple chat clients in separate te
 
 ## Conclusion
 
-SecureConnect demonstrates the implementation of secure authentication, authorization, database operations, protected APIs, event-driven programming, and real-time communication using Node.js and Express.js.
-
-The project combines important backend development concepts into a single secure communication platform.
+SecureConnect demonstrates secure authentication, authorization, database operations, protected APIs, event-driven programming, and real-time communication using Node.js and Express.js.
 
 ## Author
 
